@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zorgeloos online | SP Reclamebureau</title>
+  <meta name="description" content="Zorgeloos online: domeinnaam, hosting, website en onderhoud voor één vast bedrag per maand. Pakketten Start, Pro en Shop van SP Reclamebureau.">
+  <meta name="theme-color" content="#efece4">
+  <link rel="icon" href="assets/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon-32x32.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <meta name="sp-shop-api" content="https://sp-shop-api.spreclamebureau.workers.dev">
+  <link rel="stylesheet" href="assets/shop.css">
+  <link rel="stylesheet" href="assets/print.css?v=3">
+  <style>
+    /* Zorgeloos online — pakketten */
+    .zo-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch}
+    .zo-plan{position:relative;display:flex;flex-direction:column;border:var(--line);background:#fff;padding:32px 28px 28px;transition:transform .2s,box-shadow .2s}
+    .zo-plan:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+    .zo-plan.featured{box-shadow:10px 10px 0 var(--orange)}
+    .zo-plan.featured:hover{box-shadow:14px 14px 0 var(--orange)}
+    .zo-tag{position:absolute;top:-14px;left:24px;background:var(--orange);border:var(--line);padding:4px 10px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+    .zo-plan .num{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--orange-dark);text-transform:uppercase}
+    .zo-plan h3{margin:6px 0 4px;font-size:clamp(34px,4vw,48px);font-stretch:125%;font-weight:900;letter-spacing:-.02em;line-height:1}
+    .zo-plan .for{margin:0 0 20px;color:var(--muted);font-weight:500}
+    .zo-price{border-block:var(--line);padding:16px 0;margin-bottom:20px}
+    .zo-price .amt{font-size:32px;font-weight:900;font-stretch:125%}
+    .zo-price .per{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .zo-plan ul{list-style:none;margin:0 0 26px;padding:0;flex:1}
+    .zo-plan li{position:relative;padding:7px 0 7px 26px;border-bottom:1px dashed rgba(17,17,17,.18);font-weight:500}
+    .zo-plan li::before{content:"";position:absolute;left:2px;top:14px;width:10px;height:10px;background:var(--orange);border:1.5px solid var(--ink)}
+    .zo-plan li.plus{font-weight:800}
+    .zo-plan .btn{width:100%}
+    .zo-table-wrap{overflow-x:auto;border:var(--line);background:#fff;box-shadow:10px 10px 0 var(--ink)}
+    .zo-table{width:100%;border-collapse:collapse;min-width:640px}
+    .zo-table th,.zo-table td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(17,17,17,.15);vertical-align:top}
+    .zo-table thead th{background:var(--ink);color:var(--paper);font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+    .zo-table thead th.hl{background:var(--orange);color:var(--ink)}
+    .zo-table tbody th{font-weight:700}
+    .zo-table td.no{color:var(--muted)}
+    .zo-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:var(--line);background:#fff}
+    .zo-step{padding:28px 24px;border-right:var(--line)}
+    .zo-step:last-child{border-right:0}
+    .zo-step .n{font-size:56px;font-weight:900;font-stretch:125%;line-height:1;color:var(--orange)}
+    .zo-step h3{margin:10px 0 6px;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:17px}
+    .zo-step p{margin:0;font-weight:500}
+    .zo-faq{max-width:900px}
+    .zo-faq details{border:var(--line);background:#fff;margin-bottom:14px}
+    .zo-faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+    .zo-faq summary::-webkit-details-marker{display:none}
+    .zo-faq summary::after{content:"+";font-weight:900;color:var(--orange-dark)}
+    .zo-faq details[open] summary::after{content:"–"}
+    .zo-faq details p{margin:0;padding:0 22px 20px;font-weight:500;max-width:760px}
+    .zo-note{margin-top:22px;font-weight:500;color:var(--muted);max-width:820px}
+    @media (max-width:980px){.zo-plans{grid-template-columns:1fr;gap:34px}.zo-steps{grid-template-columns:1fr 1fr}.zo-step:nth-child(2){border-right:0}.zo-step:nth-child(-n+2){border-bottom:var(--line)}}
+    @media (max-width:560px){.zo-steps{grid-template-columns:1fr}.zo-step{border-right:0;border-bottom:var(--line)}.zo-step:last-child{border-bottom:0}}
+  </style>
+</head>
+<body data-theme="light">
+<div class="colorbar" aria-hidden="true"><span style="background:#00a0e3"></span><span style="background:#e5007d"></span><span style="background:#ffed00"></span><span style="background:#111"></span><span class="w2" style="background:#f25a00"></span><span style="background:#888"></span><span style="background:#bbb"></span><span style="background:#ddd"></span></div>
+<header class="p-header">
+  <nav class="container p-nav" aria-label="Hoofdnavigatie">
+    <a class="p-brand" href="index.html" aria-label="SP Reclamebureau prints &amp; designs"><span class="wide">SP<span class="accent">/</span></span><span class="mono">Reclamebureau<br>prints &amp; designs</span></a>
+    <button class="p-menu" id="menuBtn" type="button" aria-label="Menu openen" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="p-links mono" id="navLinks">
+      <a href="index.html#diensten">Diensten</a>
+      <a href="webshop.html">Webshop</a>
+      <a href="index.html#werk">Werk</a>
+      <a href="index.html#werkwijze">Werkwijze</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="p-actions mono">
+      <a href="account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="lbl">Account</span></a>
+      <a class="dark" href="webshop.html#cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="lbl">Mand</span></a>
+    </div>
+  </nav>
+</header>
+<main class="svc">
+<section class="p-hero halftone" id="pHero">
+  <div class="container inner">
+    <div class="status mono"><span><span class="dot"></span>Fig. — Zorgeloos online</span><nav class="p-crumbs" aria-label="Kruimelpad"><a href="index.html">Home</a><span>/</span><a href="webdesign.html">Webdesign</a><span>/</span><span>Zorgeloos online</span></nav></div>
+    <h1 class="p-title wide small" aria-label="Zorgeloos online.">
+      <span class="lc" aria-hidden="true"><span>Zorgeloos online.</span></span>
+      <span class="lm" aria-hidden="true"><span>Zorgeloos online.</span></span>
+      <span class="ly" aria-hidden="true"><span>Zorgeloos online.</span></span>
+    </h1>
+    <div class="p-lead"><p><strong class="h1sub">Je website, domein, hosting en onderhoud. Eén vast bedrag per maand.</strong><br>Jij runt je zaak, wij zorgen dat je online altijd piekfijn in orde bent. Geen technisch gedoe, geen losse facturen, één vast aanspreekpunt.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#pakketten">Bekijk de pakketten</a><a class="btn outline" href="mailto:info@sp-agency.be?subject=Vraag%20over%20Zorgeloos%20online">Stel je vraag &rarr;</a></div></div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container content-grid">
+    <div>
+      <p class="eyebrow">Waarom een abonnement?</p>
+      <h2>Een website is nooit af. Wij houden ze bij.</h2>
+      <p>Een website laten maken is één ding. Ze veilig, snel en up-to-date houden is iets anders. Met Zorgeloos online regelen wij alles: van je domeinnaam tot de kleine aanpassingen die je tussendoor nodig hebt.</p>
+      <ul class="feature-list"><li>Domeinnaam, hosting en SSL-certificaat inbegrepen</li><li>Website op maat van je zaak, in je eigen huisstijl</li><li>Updates, beveiliging en back-ups: wij doen het</li><li>Elke maand tijd voorzien voor jouw aanpassingen</li></ul>
+    </div>
+    <aside class="info-card">
+      <h3>Alles bij één partner.</h3>
+      <p>Geen zoektocht meer tussen een hostingbedrijf, een webbouwer en een helpdesk in het buitenland.</p>
+      <p>Bij SP Reclamebureau heb je één vast aanspreekpunt in de buurt, dat je zaak kent.</p>
+      <ul><li>Persoonlijk contact</li><li>Snelle opvolging</li><li>Vaste prijs per maand</li></ul>
+    </aside>
+  </div>
+</section>
+
+<section class="portfolio-block" id="pakketten">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">De pakketten</p>
+      <h2>Start, Pro of Shop. Kies wat bij je zaak past.</h2>
+      <p>Alle pakketten bevatten domeinnaam, hosting, SSL, onderhoud en persoonlijke ondersteuning. Je kunt altijd overstappen naar een groter pakket.</p>
+    </div>
+    <div class="zo-plans">
+      <article class="zo-plan">
+        <span class="num">01 — Start</span>
+        <h3>Start</h3>
+        <p class="for">Voor zelfstandigen en kleine zaken die vooral gevonden willen worden.</p>
+        <div class="zo-price"><span class="amt" data-price="start">Prijs volgt</span><br><span class="per">per maand · excl. opstartkost</span></div>
+        <ul>
+          <li>Website tot 5 pagina's</li>
+          <li>Ontwerp op basis van sjabloon, in jouw huisstijl</li>
+          <li>Domeinnaam, hosting en SSL</li>
+          <li>2 e-mailadressen op je eigen domein</li>
+          <li>Contactformulier en klikbaar telefoonnummer</li>
+          <li>Google-bedrijfsprofiel ingesteld</li>
+          <li>Maandelijks updates en back-up</li>
+          <li>30 min aanpassingen per maand</li>
+        </ul>
+        <a class="btn outline" href="mailto:info@sp-agency.be?subject=Aanvraag%20Zorgeloos%20online%20-%20Start">Kies Start</a>
+      </article>
+      <article class="zo-plan featured">
+        <span class="zo-tag">Onze aanrader</span>
+        <span class="num">02 — Pro</span>
+        <h3>Pro</h3>
+        <p class="for">Voor bedrijven die met hun website klanten willen binnenhalen.</p>
+        <div class="zo-price"><span class="amt" data-price="pro">Prijs volgt</span><br><span class="per">per maand · excl. opstartkost</span></div>
+        <ul>
+          <li class="plus">Alles uit Start, plus:</li>
+          <li>Website tot 15 pagina's, volledig op maat</li>
+          <li>Tot 2 talen (bv. NL + FR)</li>
+          <li>Nieuws- of blogpagina die je zelf bijhoudt</li>
+          <li>Uitgebreide SEO en Google Search Console</li>
+          <li>5 e-mailadressen op je eigen domein</li>
+          <li>Wekelijks updates, kwartaalrapport bezoekers</li>
+          <li>1 uur aanpassingen per maand</li>
+        </ul>
+        <a class="btn" href="mailto:info@sp-agency.be?subject=Aanvraag%20Zorgeloos%20online%20-%20Pro">Kies Pro</a>
+      </article>
+      <article class="zo-plan">
+        <span class="num">03 — Shop</span>
+        <h3>Shop</h3>
+        <p class="for">Voor zaken die online willen verkopen.</p>
+        <div class="zo-price"><span class="amt" data-price="shop">Prijs volgt</span><br><span class="per">per maand · excl. opstartkost</span></div>
+        <ul>
+          <li class="plus">Alles uit Pro, plus:</li>
+          <li>Webshop tot 250 producten, met varianten</li>
+          <li>Online betalen: Bancontact, Payconiq, kaart</li>
+          <li>Verzending, afhalen en btw correct ingesteld</li>
+          <li>Automatische mails bij bestelling en verzending</li>
+          <li>1 uur opleiding om je shop zelf te beheren</li>
+          <li>10 e-mailadressen, maandrapport met verkoop</li>
+          <li>2 uur aanpassingen per maand</li>
+        </ul>
+        <a class="btn outline" href="mailto:info@sp-agency.be?subject=Aanvraag%20Zorgeloos%20online%20-%20Shop">Kies Shop</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-block" id="vergelijk">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Vergelijk</p>
+      <h2>Alles naast elkaar.</h2>
+    </div>
+    <div class="zo-table-wrap">
+      <table class="zo-table">
+        <thead><tr><th scope="col">Onderdeel</th><th scope="col">Start</th><th scope="col" class="hl">Pro</th><th scope="col">Shop</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pagina's</th><td>Tot 5</td><td>Tot 15</td><td>Tot 15 + webshop</td></tr>
+          <tr><th scope="row">Ontwerp</th><td>Sjabloon in jouw huisstijl</td><td>Volledig op maat</td><td>Volledig op maat</td></tr>
+          <tr><th scope="row">Domeinnaam, hosting, SSL</th><td>Ja</td><td>Ja</td><td>Ja</td></tr>
+          <tr><th scope="row">E-mailadressen</th><td>2</td><td>5</td><td>10</td></tr>
+          <tr><th scope="row">Talen</th><td>1</td><td>Tot 2</td><td>Tot 2</td></tr>
+          <tr><th scope="row">Webshop met online betalen</th><td class="no">Nee</td><td class="no">Nee</td><td>Ja, tot 250 producten</td></tr>
+          <tr><th scope="row">Updates, beveiliging, back-ups</th><td>Maandelijks</td><td>Wekelijks</td><td>Wekelijks</td></tr>
+          <tr><th scope="row">Aanpassingen inbegrepen</th><td>30 min/maand</td><td>1 uur/maand</td><td>2 uur/maand</td></tr>
+          <tr><th scope="row">Google-bedrijfsprofiel</th><td>Ja</td><td>Ja</td><td>Ja</td></tr>
+          <tr><th scope="row">SEO (vindbaar in Google)</th><td>Basis</td><td>Uitgebreid</td><td>Uitgebreid</td></tr>
+          <tr><th scope="row">Statistieken</th><td class="no">Nee</td><td>Kwartaalrapport</td><td>Maandrapport incl. verkoop</td></tr>
+          <tr><th scope="row">Reactietijd</th><td>2 werkdagen</td><td>1 werkdag</td><td>Zelfde werkdag</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="zo-note">Niet inbegrepen: teksten schrijven, fotografie en video, een volledig nieuw ontwerp na oplevering, werk boven de inbegrepen tijd, transactiekosten van online betalingen en advertentiebudgetten. Dat bespreken we altijd vooraf.</p>
+  </div>
+</section>
+
+<section class="portfolio-block" id="hoe">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Zo werkt het</p>
+      <h2>In vier stappen online.</h2>
+    </div>
+    <div class="zo-steps">
+      <div class="zo-step"><span class="n">1</span><h3>Kennismaking</h3><p>We bespreken je zaak, je doel en welk pakket past.</p></div>
+      <div class="zo-step"><span class="n">2</span><h3>Ontwerp</h3><p>Wij maken het ontwerp in jouw huisstijl. Jij geeft feedback.</p></div>
+      <div class="zo-step"><span class="n">3</span><h3>Online</h3><p>We zetten alles live: domein, website, e-mail en Google-profiel.</p></div>
+      <div class="zo-step"><span class="n">4</span><h3>Zorgeloos</h3><p>Wij houden alles bij. Jij stuurt je aanpassingen, wij voeren ze uit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-block" id="vragen">
+  <div class="container zo-faq">
+    <div class="section-head">
+      <p class="eyebrow">Veelgestelde vragen</p>
+      <h2>Goed om te weten.</h2>
+    </div>
+    <details><summary>Ik heb al een domeinnaam. Kan ik die meenemen?</summary><p>Ja. We verhuizen je bestaande domeinnaam en e-mail naar ons, zonder dat je website of mail onbereikbaar wordt.</p></details>
+    <details><summary>Ik heb al een website. Moet ik opnieuw beginnen?</summary><p>Niet altijd. We bekijken eerst je huidige website. Is ze nog goed, dan nemen we ze over. Anders stellen we een nieuwe voor.</p></details>
+    <details><summary>Wat valt onder "aanpassingen"?</summary><p>Kleine wijzigingen zoals openingsuren, prijzen, teksten, foto's of een nieuw product toevoegen. Grotere uitbreidingen bespreken we vooraf apart.</p></details>
+    <details><summary>Kan ik later van pakket veranderen?</summary><p>Overstappen naar een groter pakket kan altijd. Je betaalt dan vanaf die maand het nieuwe bedrag.</p></details>
+    <details><summary>Van wie is mijn domeinnaam?</summary><p>Je domeinnaam staat op jouw naam. Wij beheren hem voor jou.</p></details>
+  </div>
+</section>
+
+<section class="page-cta">
+  <div class="container">
+    <h2>Klaar om zorgeloos online te gaan?</h2>
+    <p>Stuur ons een berichtje met je zaak en wat je zoekt. We nemen snel contact op en bekijken samen welk pakket het best past.</p>
+    <a class="btn" href="mailto:info@sp-agency.be?subject=Aanvraag%20Zorgeloos%20online">Vraag je pakket aan</a>
+  </div>
+</section>
+</main>
+<div class="ticker" aria-hidden="true"><div class="track mono">
+  <span>Domeinnaam</span><span class="sq">&#9632;</span><span>Hosting</span><span class="sq">&#9632;</span><span>Website op maat</span><span class="sq">&#9632;</span><span>Onderhoud</span><span class="sq">&#9632;</span><span>Back-ups</span><span class="sq">&#9632;</span><span>Eén vast aanspreekpunt</span><span class="sq">&#9632;</span>
+  <span>Domeinnaam</span><span class="sq">&#9632;</span><span>Hosting</span><span class="sq">&#9632;</span><span>Website op maat</span><span class="sq">&#9632;</span><span>Onderhoud</span><span class="sq">&#9632;</span><span>Back-ups</span><span class="sq">&#9632;</span><span>Eén vast aanspreekpunt</span><span class="sq">&#9632;</span>
+</div></div>
+<footer class="p-footer">
+  <div class="container">
+    <div class="cols">
+      <div><span class="wide big">SP<span class="accent">/</span></span><span style="font-size:15px;color:#d6d2c8">Prints &amp; designs. Alles onder één dak.</span></div>
+      <div class="mono"><h3>Diensten</h3><a href="drukwerk.html">Drukwerk</a><a href="textiel.html">Textiel</a><a href="stickers.html">Stickers</a><a href="belettering.html">Belettering</a><a href="reclameborden.html">Reclameborden</a><a href="webdesign.html">Webdesign</a><a href="zorgeloos-online.html">Zorgeloos online</a><a href="portfolio.html">Portfolio</a></div>
+      <div class="mono"><h3>Webshop</h3><a href="webshop.html">Alle producten</a><a href="account.html">Mijn account</a><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a></div>
+      <div class="mono"><h3>Contact</h3><a href="mailto:info@sp-agency.be">info@sp-agency.be</a><a href="https://www.facebook.com/spreclamebureau" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/spreclamebureau/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <div class="base mono"><span>&copy; <span id="year"></span> SP Reclamebureau prints &amp; designs — een merk van CS Group CommV · Rooien 75, 9280 Wieze · BTW BE 1045.487.873</span><span><a href="algemene-voorwaarden.html">Voorwaarden</a> &middot; <a href="privacyverklaring.html">Privacy</a></span></div>
+  </div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.getElementById('menuBtn'), n = document.getElementById('navLinks');
+  if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+  /* CMYK-titel valt in register met de muis */
+  const hero = document.getElementById('pHero');
+  if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const L = hero.querySelectorAll('.p-title .lc>span,.p-title .lm>span,.p-title .ly>span');
+    const set = (x, y) => { const z = Math.min(1, innerWidth / 1300); x *= z; y *= z; const k = [[16, 10], [-12, -14], [12, -10]];
+      L[0].style.transform = `translate(${x*k[0][0]}px,${y*k[0][1]}px)`;
+      L[1].style.transform = `translate(${x*k[1][0]}px,${y*k[1][1]}px)`;
+      L[2].style.transform = `translate(${y*k[2][0]}px,${x*k[2][1]}px)`; };
+    hero.addEventListener('mousemove', (e) => { const r = hero.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const d = Math.min(1, Math.hypot(x, y)); set(x*d, y*d); });
+    hero.addEventListener('mouseleave', () => set(.22, -.16));
+    setTimeout(() => set(.22, -.16), 1700);
+  }
+});
+</script>
+
+</body>
+</html>
