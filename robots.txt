@@ -1,0 +1,26 @@
+# robots.txt voor spreclamebureau.be
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /bedankt.html
+Disallow: /shop-api/
+
+# AI-zoekmachines (ChatGPT, Claude, Perplexity, Gemini, Copilot) mogen de site lezen
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://spreclamebureau.be/sitemap.xml

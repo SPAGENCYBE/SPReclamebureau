@@ -332,3 +332,13 @@ img{max-width:100%}
 .site-tag{font-size:11px;color:var(--orange-dark)}
 .svc .site-body h2{margin:0;font-size:clamp(26px,2.6vw,36px)}
 .site-body p{margin:0 0 8px;font-size:16px;line-height:1.55}
+/* FAQ (SEO) */
+.faq-section .faq-list{display:grid;gap:10px;margin-top:18px;max-width:860px}
+.faq-item{border:1.5px solid #111;background:#fff;padding:0}
+.faq-item summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font-weight:700;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:24px;color:#f25a00;font-weight:900}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin:0;padding:0 18px 18px}
+.faq-regio{margin-top:18px;max-width:860px;font-size:15px}
+.faq-regio a{color:#f25a00;font-weight:700}
