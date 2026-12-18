@@ -6,7 +6,7 @@ compatibility_date = "2026-11-01"
 SITE_URL = "https://spreclamebureau.be"
 WORKER_URL = "https://sp-shop-api.spreclamebureau.workers.dev"
 ALLOWED_ORIGINS = "https://spreclamebureau.be,https://www.spreclamebureau.be,https://raw.githack.com"   # raw.githack = voorbeeldweergave van de branch
-PROBO_ORDER_TYPE = "test"        # pas op "production" zetten na een geslaagde testbestelling
+PROBO_ORDER_TYPE = "production"  # live sinds 18-12-2026 (account CS Group)
 PAYMENT_MODE = "mollie"           # "test" (niets betalen, testorders), "transfer" (overschrijving) of "mollie"
 BANK_IBAN = ""                   # jouw rekeningnummer voor overschrijvingen
 BANK_BIC = ""
